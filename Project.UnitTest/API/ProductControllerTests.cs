@@ -18,7 +18,7 @@ namespace Project.UnitTest.API
         {
             _productServiceMock = new Mock<IProductService>();
             _loggerMock = new Mock<ILogger<ProductController>>();
-            _productController = new ProductController(_loggerMock.Object, _productServiceMock.Object);
+            _productController = new ProductController(_loggerMock.Object, _productServiceMock.Object, null);
         }
 
         [Test]

@@ -13,7 +13,7 @@ namespace Project.API.Extensions
 
             #region Mapper
 
-            services.AddSingleton<IMapper>(sp => new MapperConfiguration(cfg =>
+            services.AddAutoMapper(cfg =>
             {
                 cfg.CreateMap<Product, ProductViewModel>();
                 cfg.CreateMap<ProductCreateViewModel, Product>();
@@ -25,8 +25,7 @@ namespace Project.API.Extensions
 
                 cfg.CreateMap<User, UserViewModel>();
                 cfg.CreateMap<UserViewModel, User>();
-
-            }).CreateMapper());
+            });
 
             // Register the IMapperService implementation with your dependency injection container
             services.AddSingleton<IBaseMapper<Product, ProductViewModel>, BaseMapper<Product, ProductViewModel>>();
